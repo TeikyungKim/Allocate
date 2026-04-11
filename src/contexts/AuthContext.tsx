@@ -30,8 +30,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signInWithGoogle = useCallback(async () => {
     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
     const response = await GoogleSignin.signIn();
+    if (response.type === 'cancelled') {
+      const err: any = new Error('Sign-In cancelled');
+      err.code = 'SIGN_IN_CANCELLED';
+      throw err;
+    }
     if (!response.data?.idToken) {
-      throw new Error('Google Sign-In failed: no idToken');
+      throw new Error('Google Sign-In failed: idToken을 받지 못했습니다.');
     }
     const credential = auth.GoogleAuthProvider.credential(response.data.idToken);
     await auth().signInWithCredential(credential);
