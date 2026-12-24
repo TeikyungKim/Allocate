@@ -47,3 +47,9 @@ GoogleService-Info.plist
 # generated native folders
 /ios
 /android
+
+# 빌드에 필요 없는 키와 산출물 (제출용 키는 로컬에서만 읽음)
+pc-api-key.json
+*.aab
+*.apks
+bundletool.jar

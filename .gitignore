@@ -48,3 +48,6 @@ google-services.json
 # generated native folders
 /ios
 /android
+
+# Play Console 서비스 계정 키
+pc-api-key.json
