@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, Pressable, Alert, ActivityIndicator, Switch, Platform } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Alert, ActivityIndicator, Switch, Platform, Linking } from 'react-native';
 import { ScreenWrapper, Card, Button } from '../../components';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -13,10 +13,12 @@ import {
 } from '../../../services/notificationService';
 import { isSoundEnabled, setSoundEnabled, initSoundSettings } from '../../../services/soundService';
 
+const PRIVACY_POLICY_URL = 'https://teikyungkim.github.io/Allocate/privacy-policy.html';
+
 export function SettingsScreen() {
   const { theme, themeMode, setThemeMode } = useTheme();
-  const { user, signInWithGoogle, signOut, loading: authLoading } = useAuth();
-  const { syncWithCloud, syncing, lastSyncedAt } = usePortfolio();
+  const { user, signInWithGoogle, signOut, deleteAccount, loading: authLoading } = useAuth();
+  const { syncWithCloud, syncing, lastSyncedAt, clearSyncInfo } = usePortfolio();
   const [authBusy, setAuthBusy] = useState(false);
   const [notifSettings, setNotifSettings] = useState<NotificationSettings | null>(null);
   const [soundOn, setSoundOn] = useState(isSoundEnabled());
@@ -85,6 +87,36 @@ export function SettingsScreen() {
     );
   };
 
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      '계정 삭제',
+      '계정과 클라우드에 백업한 데이터를 모두 삭제합니다. 삭제한 데이터는 되돌릴 수 없습니다.\n\n이 기기에 저장된 포트폴리오는 그대로 남습니다. 본인 확인을 위해 Google 로그인을 한 번 더 합니다.',
+      [
+        { text: '취소', style: 'cancel' },
+        {
+          text: '삭제',
+          style: 'destructive',
+          onPress: async () => {
+            setAuthBusy(true);
+            try {
+              await deleteAccount();
+              await clearSyncInfo();
+              Alert.alert('계정 삭제 완료', '계정과 클라우드 백업을 삭제했습니다.');
+            } catch (e: any) {
+              if (e?.code === 'auth/user-mismatch') {
+                Alert.alert('계정 삭제 실패', '지금 로그인한 계정과 다른 계정을 선택했습니다. 다시 시도해 같은 계정을 선택해주세요.');
+              } else if (e?.code !== 'SIGN_IN_CANCELLED') {
+                Alert.alert('계정 삭제 실패', '계정을 삭제하지 못했습니다. 네트워크를 확인하고 다시 시도해주세요.');
+              }
+            } finally {
+              setAuthBusy(false);
+            }
+          },
+        },
+      ],
+    );
+  };
+
   const handleSync = async () => {
     if (!user) return;
     try {
@@ -115,6 +147,14 @@ export function SettingsScreen() {
                 <Text style={[typography.captionBold, { color: theme.danger }]}>로그아웃</Text>
               </Pressable>
             </View>
+            <Pressable
+              onPress={handleDeleteAccount}
+              disabled={syncing}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.linkRow, { opacity: pressed || syncing ? 0.5 : 1 }]}
+            >
+              <Text style={[typography.caption, { color: theme.danger }]}>계정 삭제</Text>
+            </Pressable>
           </View>
         ) : (
           <Pressable
@@ -248,6 +288,13 @@ export function SettingsScreen() {
           <Text style={[typography.caption, { color: theme.textSecondary }]}>ETF 가격 기준</Text>
           <Text style={[typography.caption, { color: theme.text }]}>내장 데이터</Text>
         </View>
+        <Pressable
+          onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
+          accessibilityRole="link"
+          style={({ pressed }) => [styles.linkRow, { opacity: pressed ? 0.5 : 1 }]}
+        >
+          <Text style={[typography.caption, { color: theme.primary }]}>개인정보처리방침</Text>
+        </Pressable>
       </Card>
 
       <Card>
@@ -268,6 +315,7 @@ const styles = StyleSheet.create({
   infoRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 },
   accountRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   smallBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
+  linkRow: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', marginTop: 8 },
   googleBtn: { borderWidth: 1, borderRadius: 10, padding: 16, marginTop: 12 },
   syncHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   dayChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },

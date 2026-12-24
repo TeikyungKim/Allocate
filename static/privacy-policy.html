@@ -56,6 +56,7 @@
             padding: 10px 12px;
             text-align: left;
             font-size: 14px;
+            word-break: keep-all;
         }
         th {
             background: #f3f4f6;
@@ -80,7 +81,7 @@
 <body>
     <div class="container">
         <h1>개인정보처리방침</h1>
-        <p class="date">시행일: 2026년 3월 29일 | 최종 수정: 2026년 3월 29일</p>
+        <p class="date">시행일: 2026년 12월 24일 | 최종 수정: 2026년 12월 24일</p>
 
         <div class="highlight">
             <strong>배분 - ETF 자산 배분 계산기</strong>(이하 "앱")는 이용자의 개인정보를 소중히 여기며,
@@ -88,59 +89,96 @@
         </div>
 
         <h2>1. 수집하는 개인정보</h2>
-        <p>본 앱은 회원가입, 로그인 기능이 없으며, <strong>이용자의 개인정보를 직접 수집하지 않습니다.</strong></p>
-        <p>다만, 앱에 포함된 제3자 서비스(광고)가 아래 정보를 자동으로 수집할 수 있습니다:</p>
+        <p>로그인하지 않아도 앱의 계산 기능을 모두 쓸 수 있습니다. 로그인하지 않으면 포트폴리오와 설정은 <strong>이용자의 기기에만</strong> 저장됩니다.</p>
 
         <table>
             <tr>
-                <th>수집 주체</th>
+                <th>언제</th>
                 <th>수집 항목</th>
                 <th>수집 목적</th>
             </tr>
             <tr>
-                <td>Google AdMob</td>
-                <td>광고 ID(GAID/IDFA), 기기 정보, IP 주소, 앱 사용 데이터</td>
-                <td>맞춤형 광고 제공 및 광고 성과 분석</td>
+                <td>Google 계정으로 로그인할 때 (선택)</td>
+                <td>이름, 이메일 주소, 프로필 사진 주소, 사용자 ID, 가입·로그인 일시, IP 주소, 기기 정보</td>
+                <td>로그인, 계정 관리, 부정 이용 방지</td>
+            </tr>
+            <tr>
+                <td>로그인한 뒤 「지금 동기화」를 누를 때 (선택)</td>
+                <td>저장한 포트폴리오(이름, 전략, 투자 금액, 종목, 비중, 보유 수량)와 커스텀 전략</td>
+                <td>클라우드 백업, 다른 기기에서 복원</td>
+            </tr>
+            <tr>
+                <td>광고를 불러올 때 (자동)</td>
+                <td>광고 ID 등 기기 식별자, IP 주소(대략적인 위치를 추정하는 데 쓰일 수 있음), 앱 실행·광고 터치 등 이용 기록, 비정상 종료·성능 등 진단 정보</td>
+                <td>광고 표시, 분석, 부정 이용 방지 (Google AdMob)</td>
             </tr>
         </table>
 
-        <h2>2. 개인정보의 이용 목적</h2>
+        <p>앱은 관심사에 따른 맞춤형 광고를 요청하지 않고, <strong>비맞춤형 광고만</strong> 요청합니다.</p>
+        <p>ETF 가격 데이터는 GitHub Pages에서 내려받으며, 이때 접속에 필요한 IP 주소가 GitHub에 전달됩니다.</p>
+
+        <h2>2. 개인정보의 보관 및 파기</h2>
         <ul>
-            <li>앱 내 광고 표시 (Google AdMob)</li>
-            <li>앱 안정성 개선 및 오류 분석</li>
+            <li><strong>계정 정보와 클라우드 백업:</strong> 이용자가 계정을 삭제할 때까지 보관하고, 계정을 삭제하면 지체 없이 파기합니다. Google의 백업 시스템에 남은 계정 정보는 180일 이내에 삭제됩니다.</li>
+            <li><strong>로그인할 때 기록된 IP 주소:</strong> Google이 몇 주 동안 보관한 뒤 삭제합니다.</li>
+            <li><strong>기기에 저장된 데이터:</strong> 앱을 삭제하면 기기에서 함께 삭제됩니다. 기기의 Google 백업을 켜 두었다면 이용자 본인의 Google 계정에 사본이 남을 수 있으며, 기기 설정에서 지울 수 있습니다.</li>
+            <li><strong>광고 데이터:</strong> <a href="https://policies.google.com/privacy" target="_blank">Google 개인정보처리방침</a>에 따릅니다.</li>
         </ul>
 
-        <h2>3. 개인정보의 보관 및 파기</h2>
-        <p>본 앱은 서버를 운영하지 않으며, 이용자의 데이터(포트폴리오, 설정 등)는 <strong>기기 내부(로컬 저장소)</strong>에만 저장됩니다.
-        앱을 삭제하면 모든 로컬 데이터가 함께 삭제됩니다.</p>
-        <p>Google AdMob의 데이터 보관 정책은
-        <a href="https://policies.google.com/privacy" target="_blank">Google 개인정보처리방침</a>을 참고하세요.</p>
+        <h2>3. 처리 위탁 및 국외 이전</h2>
+        <p>로그인과 클라우드 백업을 위해 <strong>Google LLC</strong>(<a href="https://firebase.google.com/support/privacy" target="_blank">Firebase 개인정보 보호</a>)에 개인정보 처리를 맡깁니다.
+        로그인하거나 동기화할 때 암호화된 통신으로 전송하며, 보관 기간은 2항과 같습니다.</p>
+        <table>
+            <tr>
+                <th>맡기는 업무</th>
+                <th>항목</th>
+                <th>보관 국가</th>
+            </tr>
+            <tr>
+                <td>로그인, 계정 관리 (Firebase Authentication)</td>
+                <td>1항의 로그인 항목</td>
+                <td>미국</td>
+            </tr>
+            <tr>
+                <td>클라우드 백업 보관 (Cloud Firestore)</td>
+                <td>1항의 동기화 항목</td>
+                <td>대한민국 (서울)</td>
+            </tr>
+        </table>
+        <p>국외 이전을 원하지 않으면 로그인하지 않고 앱을 쓸 수 있습니다. 이 경우 클라우드 백업만 쓸 수 없습니다.</p>
 
         <h2>4. 제3자 제공</h2>
-        <p>본 앱은 이용자의 개인정보를 제3자에게 직접 제공하지 않습니다.
-        Google AdMob을 통한 광고 데이터 처리는 Google의 정책에 따릅니다.</p>
+        <p>광고 표시를 위해 1항의 광고 항목이 Google AdMob에 제공됩니다. 그 밖에는 이용자의 개인정보를 제3자에게 제공하거나 판매하지 않습니다. 다만 법령에 따라 요구받은 경우는 예외입니다.</p>
 
-        <h2>5. 이용자의 권리</h2>
+        <h2>5. 이용자의 권리와 계정 삭제</h2>
         <ul>
-            <li><strong>광고 맞춤 설정 해제:</strong> 기기 설정 → 개인정보 보호 → 광고에서 "광고 추적 제한" 또는 "광고 ID 재설정"을 할 수 있습니다.</li>
-            <li><strong>데이터 삭제:</strong> 앱을 삭제하면 기기에 저장된 모든 데이터가 삭제됩니다.</li>
+            <li><strong>앱에서 계정 삭제:</strong> 설정 → 계정 → 「계정 삭제」를 누르면 계정과 클라우드 백업이 함께 삭제됩니다.</li>
+            <li><strong>앱 없이 계정 삭제:</strong> <a href="delete-account.html">계정 및 데이터 삭제 요청</a> 페이지에서 요청할 수 있습니다.</li>
+            <li><strong>열람·정정·처리 정지:</strong> 아래 이메일로 요청하면 10일 이내에 처리 결과를 알려드립니다.</li>
+            <li><strong>광고 ID 삭제:</strong> 기기 설정의 광고 메뉴에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
         </ul>
 
-        <h2>6. 아동 보호</h2>
-        <p>본 앱은 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+        <h2>6. 개인정보의 안전성 확보</h2>
+        <p>개인정보는 암호화된 통신(HTTPS)으로 전송하고 암호화해 저장합니다. 클라우드 백업은 로그인한 본인만 앱에서 읽고 쓸 수 있도록 제한합니다.</p>
 
-        <h2>7. 면책조항</h2>
+        <h2>7. 아동 보호</h2>
+        <p>본 앱은 만 18세 이상을 대상으로 하며, 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다. 수집한 사실을 알게 되면 바로 삭제합니다.</p>
+
+        <h2>8. 면책조항</h2>
         <p>본 앱은 투자 조언을 제공하지 않습니다. 앱에서 제공하는 자산 배분 계산 결과는 참고용이며,
         모든 투자 결정은 이용자 본인의 판단과 책임 하에 이루어져야 합니다.</p>
 
-        <h2>8. 개인정보처리방침 변경</h2>
+        <h2>9. 개인정보처리방침 변경</h2>
         <p>본 방침이 변경되는 경우, 변경 사항을 이 페이지에 게시하며 시행일을 업데이트합니다.</p>
+        <ul>
+            <li>2026년 12월 24일: Google 로그인과 클라우드 백업에서 처리하는 정보, 계정 삭제 방법을 추가했습니다.</li>
+        </ul>
 
-        <h2>9. 문의</h2>
-        <p>개인정보 관련 문의사항은 아래로 연락해 주세요:</p>
+        <h2>10. 문의</h2>
+        <p>개인정보 보호 담당: 배분 - ETF 자산 배분 계산기 개발자</p>
         <ul>
             <li>이메일: <a href="mailto:swsia7617@gmail.com">swsia7617@gmail.com</a></li>
-            <li>GitHub: <a href="https://github.com/TeikyungKim/Allocate/issues" target="_blank">github.com/TeikyungKim/Allocate</a></li>
+            <li>GitHub: <a href="https://github.com/TeikyungKim/Allocate/issues" target="_blank">github.com/TeikyungKim/Allocate</a> (공개 게시판이므로 개인정보는 적지 마세요)</li>
         </ul>
 
         <footer>

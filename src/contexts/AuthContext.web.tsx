@@ -5,6 +5,7 @@ interface AuthContextType {
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -18,6 +19,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       throw new Error('Google Sign-In is not supported on web');
     },
     signOut: async () => {},
+    deleteAccount: async () => {},
   };
 
   return (

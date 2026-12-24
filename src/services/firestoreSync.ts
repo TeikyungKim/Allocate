@@ -32,6 +32,11 @@ export async function downloadFromCloud(
   };
 }
 
+/** Permanently delete everything this user backed up */
+export async function deleteCloudData(uid: string): Promise<void> {
+  await userDoc(uid).delete();
+}
+
 /** Merge cloud data with local data (union by id, prefer newer) */
 export function mergeData<T extends { id: string; createdAt: string; updatedAt?: string }>(
   local: T[],

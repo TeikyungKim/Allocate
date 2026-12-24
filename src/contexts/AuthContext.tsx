@@ -1,12 +1,14 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import auth, { FirebaseAuthTypes } from '@react-native-firebase/auth';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { deleteAccountAndCloudData, requestGoogleIdToken } from '../services/accountService';
 
 interface AuthContextType {
   user: FirebaseAuthTypes.User | null;
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -28,17 +30,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
-    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-    const response = await GoogleSignin.signIn();
-    if (response.type === 'cancelled') {
-      const err: any = new Error('Sign-In cancelled');
-      err.code = 'SIGN_IN_CANCELLED';
-      throw err;
-    }
-    if (!response.data?.idToken) {
-      throw new Error('Google Sign-In failed: idToken을 받지 못했습니다.');
-    }
-    const credential = auth.GoogleAuthProvider.credential(response.data.idToken);
+    const credential = auth.GoogleAuthProvider.credential(await requestGoogleIdToken());
     await auth().signInWithCredential(credential);
   }, []);
 
@@ -48,7 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, signInWithGoogle, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signInWithGoogle, signOut, deleteAccount: deleteAccountAndCloudData }}>
       {children}
     </AuthContext.Provider>
   );

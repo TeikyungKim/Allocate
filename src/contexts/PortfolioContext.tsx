@@ -52,6 +52,7 @@ interface PortfolioContextType {
   syncWithCloud: (uid: string) => Promise<void>;
   syncing: boolean;
   lastSyncedAt: string | null;
+  clearSyncInfo: () => Promise<void>;
 }
 
 const PortfolioContext = createContext<PortfolioContextType | null>(null);
@@ -160,6 +161,12 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     }
   }, [portfolios, customStrategies, persistPortfolios, persistCustomStrategies]);
 
+  /** 계정을 삭제한 뒤 마지막 동기화 표시를 지운다. 기기에 저장된 포트폴리오는 그대로 둔다. */
+  const clearSyncInfo = useCallback(async () => {
+    setLastSyncedAt(null);
+    await AsyncStorage.removeItem(LAST_SYNCED_KEY);
+  }, []);
+
   return (
     <PortfolioContext.Provider
       value={{
@@ -167,7 +174,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         savePortfolio, updatePortfolio, deletePortfolio,
         saveCustomStrategy, deleteCustomStrategy,
         favoriteStrategyIds, toggleFavorite,
-        loading, syncWithCloud, syncing, lastSyncedAt,
+        loading, syncWithCloud, syncing, lastSyncedAt, clearSyncInfo,
       }}
     >
       {children}

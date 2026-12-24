@@ -15,6 +15,10 @@ export async function downloadFromCloud(
   return null;
 }
 
+export async function deleteCloudData(_uid: string): Promise<void> {
+  // no-op
+}
+
 export function mergeData<T extends { id: string; createdAt: string; updatedAt?: string }>(
   local: T[],
   _cloud: T[],
